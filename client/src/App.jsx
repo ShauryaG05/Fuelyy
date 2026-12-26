@@ -3,6 +3,7 @@ import LoginPage from './Features/Auth/pages/login.jsx';
 import SignupPage from './Features/Auth/pages/signup.jsx';
 import Home from './Features/Dashboard/pages/home.jsx';
 import Error404 from './Features/404/error404.jsx';
+import { ProtectedRoute } from './Features/services/api.js';
 
 export function App() {
   return (
@@ -11,7 +12,9 @@ export function App() {
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/auth/login" element={<LoginPage />} />
         <Route path="/auth/signup" element={<SignupPage />} />
-        <Route path="/dashboard" element={<Home />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<Home />} />
+        </Route>
         <Route path="*" element={<Error404 />} />
       </Routes>
     </BrowserRouter>
