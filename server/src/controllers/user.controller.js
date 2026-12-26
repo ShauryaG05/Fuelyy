@@ -86,3 +86,29 @@ export async function adduserRecord(req, res, next) {
     return next(err);
   }
 }
+
+/** Confirm the cookie belongs to a user who still exists, and return their profile. */
+export async function getMe(req, res, next) {
+  try {
+    const userId = getUserId(req);
+
+    const result = await query(
+      `SELECT id, name, username, email, vehicle, odometer_reading, created_at
+       FROM users
+       WHERE id = $1`,
+      [userId]
+    );
+
+    if (result.rows.length === 0) {
+      throw new AppError('Please log in to continue', 401);
+    }
+
+    return res.status(200).json({
+      status: 'success',
+      message: 'User verified successfully',
+      user: result.rows[0],
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
