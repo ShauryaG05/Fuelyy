@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
-import { addVehicle, getVehicles } from '../api/api.js';
+import { fuelLabel, getVehicles } from '../api/api.js';
+import { AddVehicleForm } from './addVehicleForm.jsx';
 
 /** Dropdown of the user's vehicles, with an inline form to add another. */
 export function VehicleSelect({ value, onChange, className }) {
   const [vehicles, setVehicles] = useState(null); // null = still loading
   const [isAdding, setIsAdding] = useState(false);
-  const [name, setName] = useState('');
-  const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -26,21 +25,11 @@ export function VehicleSelect({ value, onChange, className }) {
     };
   }, [onChange]);
 
-  async function handleAdd(event) {
-    event.preventDefault();
+  function handleAdded(vehicle) {
     setError('');
-    setIsSaving(true);
-    try {
-      const vehicle = await addVehicle(name);
-      setVehicles((current) => [...(current ?? []), vehicle]);
-      onChange(vehicle.id);
-      setName('');
-      setIsAdding(false);
-    } catch (err) {
-      setError(err.response?.data?.error?.message || 'Could not add the vehicle.');
-    } finally {
-      setIsSaving(false);
-    }
+    setVehicles((current) => [...(current ?? []), vehicle]);
+    onChange(vehicle.id);
+    setIsAdding(false);
   }
 
   return (
@@ -69,31 +58,12 @@ export function VehicleSelect({ value, onChange, className }) {
         </option>
         {vehicles?.map((vehicle) => (
           <option key={vehicle.id} value={vehicle.id}>
-            {vehicle.name}
+            {vehicle.name} ({fuelLabel(vehicle.fuel_type)})
           </option>
         ))}
       </select>
 
-      {isAdding ? (
-        <form onSubmit={handleAdd} className="flex items-end gap-2">
-          <input
-            aria-label="New vehicle name"
-            required
-            maxLength={120}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Honda Activa"
-            className={className}
-          />
-          <button
-            type="submit"
-            disabled={isSaving}
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium whitespace-nowrap text-slate-200 hover:bg-slate-800 disabled:opacity-60"
-          >
-            {isSaving ? 'Adding...' : 'Add'}
-          </button>
-        </form>
-      ) : null}
+      {isAdding ? <AddVehicleForm onAdded={handleAdded} className={className} /> : null}
 
       {error ? (
         <p role="alert" className="mt-2 text-sm text-red-300">
