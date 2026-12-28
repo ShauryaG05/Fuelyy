@@ -17,7 +17,6 @@ async function migrate() {
 
   const client = new Client({
     connectionString,
-    ssl: connectionString.includes('localhost') ? false : { rejectUnauthorized: false },
   });
 
   await client.connect();
