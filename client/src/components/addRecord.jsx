@@ -23,9 +23,10 @@ export function AddRecord({ onClose }) {
   useEffect(() => {
     if (!showSuccess) return;
 
-    const timer = setTimeout(() => setShowSuccess(false), 5000);
+    // Leave the confirmation up briefly, then close the dialog.
+    const timer = setTimeout(onClose, 1500);
     return () => clearTimeout(timer);
-  }, [showSuccess]);
+  }, [showSuccess, onClose]);
 
   async function handleSubmit(event) {
     console.log("Hey refuel")
@@ -58,7 +59,6 @@ export function AddRecord({ onClose }) {
     setIsSubmitting(true);
 
     try {
-        console.log("Hey refuel7")
       const data = await axios.post(ADD_RECORD_ENDPOINT, payload, { withCredentials: true });
         console.log("Hey refuel8")
       if (data.status === 'success'){
