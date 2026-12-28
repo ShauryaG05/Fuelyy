@@ -5,7 +5,7 @@ import { AppError } from '../middleware/errorHandler.js';
 
 // Request body field -> records column, with the largest value that column can hold (see schema.sql).
 const RECORD_FIELDS = {
-  density: { column: 'density', max: 745 },
+  density: { column: 'density', max: 999 },
   costOfFuel: { column: 'cost_of_fuel', max: 9999999999.99 },
   litersCame: { column: 'liters_came', max: 200 },
   odometerReading: { column: 'odometer_reading', max: 99999999.99 },
@@ -45,7 +45,7 @@ function infoCheck(body) {
  * Read the logged-in user's id from the signed `token` cookie set at login/signup.
  * @throws {AppError} 401 if the cookie is missing, expired or tampered with
  */
-function getUserId(req) {
+export function getUserId(req) {
   if (!env.jwtSecret) {
     throw new AppError('JWT_SECRET is not configured', 500);
   }
@@ -62,15 +62,24 @@ export async function adduserRecord(req, res, next) {
     const userId = getUserId(req);
     const record = infoCheck(req.body);
 
+    // The vehicle must be one of this user's own. Compared as text so a malformed id is just "not found".
+    const vehicle = await query('SELECT id FROM vehicles WHERE id::text = $1 AND user_id = $2', [
+      String(req.body?.vehicleId ?? ''),
+      userId,
+    ]);
+    if (vehicle.rows.length === 0) {
+      throw new AppError('Select one of your vehicles', 422);
+    }
+
     // Column names come from RECORD_FIELDS, never from the request; values are parameterized.
-    const columns = ['user_id', ...Object.keys(record)];
+    const columns = ['user_id', 'vehicle_id', ...Object.keys(record)];
     const placeholders = columns.map((_, index) => `$${index + 1}`);
 
     const result = await query(
       `INSERT INTO records (${columns.join(', ')})
        VALUES (${placeholders.join(', ')})
        RETURNING *`,
-      [userId, ...Object.values(record)]
+      [userId, vehicle.rows[0].id, ...Object.values(record)]
     );
 
     return res.status(201).json({
