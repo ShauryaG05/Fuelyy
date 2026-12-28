@@ -78,9 +78,13 @@ export function Header({ onAddRecord }) {
         >
           <p className="truncate font-semibold text-white">{displayName}</p>
           {user?.email ? <p className="truncate text-slate-400">{user.email}</p> : null}
-          {user?.vehicle ? (
-            <p className="mt-3 border-t border-slate-800 pt-3 text-slate-300">{user.vehicle}</p>
-          ) : null}
+          <Link
+            to="/profile"
+            onClick={(e) => e.currentTarget.closest('[popover]').hidePopover()}
+            className="mt-3 block border-t border-slate-800 pt-3 font-medium text-emerald-400 hover:text-emerald-300"
+          >
+            View profile
+          </Link>
         </div>
       </div>
     </header>
