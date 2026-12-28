@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { VehicleSelect } from '../Features/Vehicles/components/vehicleSelect.jsx';
 
 const ADD_RECORD_ENDPOINT = `${import.meta.env.VITE_BACKEND_PATH}/api/user/addRecord`;
 
@@ -7,6 +8,7 @@ export function AddRecord({ onClose }) {
   const inputClassName =
     'mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none';
 
+  const [vehicleId, setVehicleId] = useState('');
   const [density, setDensity] = useState('');
   const [costOfFuel, setCostOfFuel] = useState('');
   const [litersCame, setLitersCame] = useState('');
@@ -44,9 +46,14 @@ export function AddRecord({ onClose }) {
       return;
     }
     console.log("Hey refuel5")
+    if (!vehicleId) {
+      setErrorMessage('Please select a vehicle.');
+      return;
+    }
     const payload = Object.fromEntries(
       Object.entries(fields).map(([key, value]) => [key, Number(value)])
     );
+    payload.vehicleId = vehicleId;
     console.log("Hey refuel6")
     setIsSubmitting(true);
 
@@ -79,7 +86,7 @@ export function AddRecord({ onClose }) {
         aria-labelledby="add-record-title"
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 py-6"
       >
-        <section className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
+        <section className="max-h-full w-full max-w-md overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
           <header className="mb-5 flex items-center justify-between">
             <h2 id="add-record-title" className="text-lg font-semibold text-white">
               Add Refueling Record
@@ -110,6 +117,8 @@ export function AddRecord({ onClose }) {
               {errorMessage}
             </p>
           ) : null}
+
+          <VehicleSelect value={vehicleId} onChange={setVehicleId} className={inputClassName} />
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
