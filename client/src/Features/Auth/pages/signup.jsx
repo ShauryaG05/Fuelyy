@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '../server/api.js';
+import { FUEL_TYPES } from '../../Vehicles/api/api.js';
 
 const inputClassName =
   'mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none';
@@ -12,6 +13,7 @@ export function SignupPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [vehicle, setVehicle] = useState('');
+  const [fuelType, setFuelType] = useState('');
   const [odometerReading, setOdometerReading] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -30,6 +32,7 @@ export function SignupPage() {
         email,
         password,
         vehicle,
+        fuelType,
         odometerReading
       );
       setSuccess(result.message || 'User registered successfully');
@@ -146,6 +149,27 @@ export function SignupPage() {
               placeholder="Toyota Corolla"
               className={inputClassName}
             />
+          </div>
+
+          <div>
+            <label htmlFor="signup-fuel-type" className="block text-sm font-medium text-slate-300">
+              Fuel Type
+            </label>
+            <select
+              id="signup-fuel-type"
+              name="fuelType"
+              required={vehicle.trim() !== ''}
+              value={fuelType}
+              onChange={(e) => setFuelType(e.target.value)}
+              className={inputClassName}
+            >
+              <option value="">Select fuel type</option>
+              {FUEL_TYPES.map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>

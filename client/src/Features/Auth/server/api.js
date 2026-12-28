@@ -20,13 +20,14 @@ async function requestAuth(path, payload) {
 }
 
 export const authApi = {
-  signup(name, username, email, password, vehicle, odometer_reading) {
+  signup(name, username, email, password, vehicle, fuelType, odometer_reading) {
     return requestAuth('/auth/signup', {
       name,
       username,
       email,
       password,
       vehicle,
+      fuelType,
       odometer_reading:
         odometer_reading === '' || odometer_reading === undefined
           ? undefined
