@@ -23,7 +23,7 @@ export function LoginPage() {
       const result = await authApi.login(email, password);
       setTimeout(()=>{
         navigate("/dashboard")
-      },3000)
+      },500)
       setSuccess(result.message || 'Logged in successfully');
       
       
