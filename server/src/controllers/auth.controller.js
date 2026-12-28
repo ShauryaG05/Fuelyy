@@ -69,9 +69,15 @@ export async function signup(req, res, next) {
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
 
     const result = await query(
-      `INSERT INTO users (name, username, email, password_hash, vehicle, odometer_reading)
-       VALUES ($1, $2, $3, $4, $5, $6)
-       RETURNING id, name, username, email, vehicle, odometer_reading, created_at`,
+      `WITH new_user AS (
+         INSERT INTO users (name, username, email, password_hash, vehicle, odometer_reading)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         RETURNING id, name, username, email, vehicle, odometer_reading, created_at
+       ), first_vehicle AS (
+         INSERT INTO vehicles (user_id, name)
+         SELECT id, vehicle FROM new_user WHERE vehicle IS NOT NULL
+       )
+       SELECT * FROM new_user`,
       [
         trimmedName,
         normalizedUsername,
