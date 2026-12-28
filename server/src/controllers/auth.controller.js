@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { query } from '../config/db.js';
 import { env } from '../config/env.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { FUEL_TYPES } from './vehicle.controller.js';
 
 const SALT_ROUNDS = 10;
 const COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
@@ -40,7 +41,7 @@ function setAuthCookie(res, user) {
 export async function signup(req, res, next) {
   try {
     const { normalizedEmail, password } = validateAuthInput(req.body);
-    const { name, username, vehicle, odometer_reading } = req.body ?? {};
+    const { name, username, vehicle, fuelType, odometer_reading } = req.body ?? {};
 
     if (typeof username !== 'string' || !username.trim()) {
       return next(new AppError('Username is required', 400));
@@ -49,6 +50,14 @@ export async function signup(req, res, next) {
     const normalizedUsername = username.trim().toLowerCase();
     const trimmedName = typeof name === 'string' && name.trim() ? name.trim() : null;
     const trimmedVehicle = typeof vehicle === 'string' && vehicle.trim() ? vehicle.trim() : null;
+
+    // The first vehicle is optional, but one that is given needs a fuel type.
+    if (trimmedVehicle && !FUEL_TYPES.includes(fuelType)) {
+      return next(new AppError('Fuel type must be petrol or diesel', 400));
+    }
+    if (trimmedVehicle && trimmedVehicle.length > 120) {
+      return next(new AppError('Vehicle name must be 1 to 120 characters', 400));
+    }
 
     let parsedOdometer = 0;
     if (odometer_reading !== undefined && odometer_reading !== null && odometer_reading !== '') {
@@ -70,12 +79,12 @@ export async function signup(req, res, next) {
 
     const result = await query(
       `WITH new_user AS (
-         INSERT INTO users (name, username, email, password_hash, vehicle, odometer_reading)
-         VALUES ($1, $2, $3, $4, $5, $6)
-         RETURNING id, name, username, email, vehicle, odometer_reading, created_at
+         INSERT INTO users (name, username, email, password_hash, odometer_reading)
+         VALUES ($1, $2, $3, $4, $5)
+         RETURNING id, name, username, email, odometer_reading, created_at
        ), first_vehicle AS (
-         INSERT INTO vehicles (user_id, name)
-         SELECT id, vehicle FROM new_user WHERE vehicle IS NOT NULL
+         INSERT INTO vehicles (user_id, name, fuel_type)
+         SELECT id, $6::varchar, $7::varchar FROM new_user WHERE $6::varchar IS NOT NULL
        )
        SELECT * FROM new_user`,
       [
@@ -83,8 +92,9 @@ export async function signup(req, res, next) {
         normalizedUsername,
         normalizedEmail,
         passwordHash,
-        trimmedVehicle,
         parsedOdometer,
+        trimmedVehicle,
+        trimmedVehicle ? fuelType : null,
       ]
     );
 
@@ -109,7 +119,7 @@ export async function login(req, res, next) {
     const { normalizedEmail, password } = validateAuthInput(req.body);
 
     const result = await query(
-      `SELECT id, name, username, email, password_hash, vehicle, odometer_reading, created_at
+      `SELECT id, name, username, email, password_hash, odometer_reading, created_at
        FROM users
        WHERE email = $1`,
       [normalizedEmail]
@@ -131,7 +141,6 @@ export async function login(req, res, next) {
       name: userRecord.name,
       username: userRecord.username,
       email: userRecord.email,
-      vehicle: userRecord.vehicle,
       odometer_reading: userRecord.odometer_reading,
       created_at: userRecord.created_at,
     };
