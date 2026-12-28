@@ -102,7 +102,7 @@ export async function getMe(req, res, next) {
     const userId = getUserId(req);
 
     const result = await query(
-      `SELECT id, name, username, email, vehicle, odometer_reading, created_at
+      `SELECT id, name, username, email, odometer_reading, created_at
        FROM users
        WHERE id = $1`,
       [userId]
