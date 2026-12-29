@@ -5,9 +5,6 @@ import { VehicleSelect } from '../Features/Vehicles/components/vehicleSelect.jsx
 const ADD_RECORD_ENDPOINT = `${import.meta.env.VITE_BACKEND_PATH}/api/user/addRecord`;
 
 export function AddRecord({ onClose }) {
-  const inputClassName =
-    'mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none';
-
   const [vehicleId, setVehicleId] = useState('');
   const [density, setDensity] = useState('');
   const [costOfFuel, setCostOfFuel] = useState('');
@@ -29,24 +26,24 @@ export function AddRecord({ onClose }) {
   }, [showSuccess, onClose]);
 
   async function handleSubmit(event) {
-    console.log("Hey refuel")
-    console.log(ADD_RECORD_ENDPOINT)
+    console.log('Hey refuel');
+    console.log(ADD_RECORD_ENDPOINT);
 
     event.preventDefault();
     setShowSuccess(false);
     setErrorMessage('');
-    console.log("Hey refuel2")
+    console.log('Hey refuel2');
     const fields = { density, costOfFuel, litersCame, odometerReading, oldRange, newRange };
-    console.log("Hey refuel3")
+    console.log('Hey refuel3');
     const isInvalid = Object.values(fields).some(
       (value) => value.trim() === '' || !Number.isFinite(Number(value)) || Number(value) < 0
     );
-    console.log("Hey refuel4")
+    console.log('Hey refuel4');
     if (isInvalid) {
       setErrorMessage('Please fill in every field with a number of 0 or more.');
       return;
     }
-    console.log("Hey refuel5")
+    console.log('Hey refuel5');
     if (!vehicleId) {
       setErrorMessage('Please select a vehicle.');
       return;
@@ -55,14 +52,14 @@ export function AddRecord({ onClose }) {
       Object.entries(fields).map(([key, value]) => [key, Number(value)])
     );
     payload.vehicleId = vehicleId;
-    console.log("Hey refuel6")
+    console.log('Hey refuel6');
     setIsSubmitting(true);
 
     try {
       const data = await axios.post(ADD_RECORD_ENDPOINT, payload, { withCredentials: true });
-        console.log("Hey refuel8")
-      if (data.status === 'success'){
-        console.log("working good till here ")
+      console.log('Hey refuel8');
+      if (data.status === 'success') {
+        console.log('working good till here ');
       }
       setDensity('');
       setCostOfFuel('');
@@ -86,43 +83,33 @@ export function AddRecord({ onClose }) {
         aria-labelledby="add-record-title"
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 py-6"
       >
-        <section className="max-h-full w-full max-w-md overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
-          <header className="mb-5 flex items-center justify-between">
-            <h2 id="add-record-title" className="text-lg font-semibold text-white">
+        <section className="max-h-full w-full max-w-lg overflow-y-auto rounded-none border border-hairline bg-canvas p-5">
+          <header className="mb-4 flex items-center justify-between">
+            <h2 id="add-record-title" className="heading">
               Add Refueling Record
             </h2>
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-md px-2 py-1 text-sm text-slate-400 hover:bg-slate-800 hover:text-slate-200"
-            >
+            <button type="button" onClick={onClose} className="btn-text">
               Close
             </button>
           </header>
 
           {showSuccess ? (
-            <p
-              role="status"
-              className="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300"
-            >
+            <p role="status" className="alert-success">
               Record saved successfully.
             </p>
           ) : null}
 
           {errorMessage ? (
-            <p
-              role="alert"
-              className="mb-4 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300"
-            >
+            <p role="alert" className="alert-error">
               {errorMessage}
             </p>
           ) : null}
 
-          <VehicleSelect value={vehicleId} onChange={setVehicleId} className={inputClassName} />
+          <VehicleSelect value={vehicleId} onChange={setVehicleId} className="input" />
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="fuel-density" className="block text-sm font-medium text-slate-300">
+              <label htmlFor="fuel-density" className="label">
                 Density
               </label>
               <input
@@ -135,12 +122,12 @@ export function AddRecord({ onClose }) {
                 value={density}
                 onChange={(e) => setDensity(e.target.value)}
                 placeholder="e.g. 0.74"
-                className={inputClassName}
+                className="input"
               />
             </div>
 
             <div>
-              <label htmlFor="fuel-cost" className="block text-sm font-medium text-slate-300">
+              <label htmlFor="fuel-cost" className="label">
                 Cost of Fuel (Total Paid)
               </label>
               <input
@@ -153,12 +140,12 @@ export function AddRecord({ onClose }) {
                 value={costOfFuel}
                 onChange={(e) => setCostOfFuel(e.target.value)}
                 placeholder="e.g. 2500"
-                className={inputClassName}
+                className="input"
               />
             </div>
 
             <div>
-              <label htmlFor="fuel-liters" className="block text-sm font-medium text-slate-300">
+              <label htmlFor="fuel-liters" className="label">
                 Liters Came
               </label>
               <input
@@ -171,12 +158,12 @@ export function AddRecord({ onClose }) {
                 value={litersCame}
                 onChange={(e) => setLitersCame(e.target.value)}
                 placeholder="e.g. 25.5"
-                className={inputClassName}
+                className="input"
               />
             </div>
 
             <div>
-              <label htmlFor="fuel-odometer" className="block text-sm font-medium text-slate-300">
+              <label htmlFor="fuel-odometer" className="label">
                 Odometer Reading
               </label>
               <input
@@ -189,12 +176,12 @@ export function AddRecord({ onClose }) {
                 value={odometerReading}
                 onChange={(e) => setOdometerReading(e.target.value)}
                 placeholder="e.g. 14250"
-                className={inputClassName}
+                className="input"
               />
             </div>
 
             <div>
-              <label htmlFor="fuel-old-range" className="block text-sm font-medium text-slate-300">
+              <label htmlFor="fuel-old-range" className="label">
                 Old Range of Vehicle Running
               </label>
               <input
@@ -207,12 +194,12 @@ export function AddRecord({ onClose }) {
                 value={oldRange}
                 onChange={(e) => setOldRange(e.target.value)}
                 placeholder="e.g. 85"
-                className={inputClassName}
+                className="input"
               />
             </div>
 
             <div>
-              <label htmlFor="fuel-new-range" className="block text-sm font-medium text-slate-300">
+              <label htmlFor="fuel-new-range" className="label">
                 New Range of Vehicle Running
               </label>
               <input
@@ -225,23 +212,15 @@ export function AddRecord({ onClose }) {
                 value={newRange}
                 onChange={(e) => setNewRange(e.target.value)}
                 placeholder="e.g. 460"
-                className={inputClassName}
+                className="input"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-2">
-              <button
-                type="button"
-                onClick={onClose}
-                className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800"
-              >
+            <div className="flex items-center justify-end gap-3 pt-1 sm:col-span-2">
+              <button type="button" onClick={onClose} className="btn btn-outline">
                 Cancel
               </button>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
-              >
+              <button type="submit" disabled={isSubmitting} className="btn btn-primary">
                 {isSubmitting ? 'Saving...' : 'Save Record'}
               </button>
             </div>
