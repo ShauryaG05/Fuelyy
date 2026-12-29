@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Loader } from '../../../components/Loader.jsx';
 import { getUser } from '../../services/api.js';
 import { fuelLabel, getVehicles } from '../../Vehicles/api/api.js';
 import { AddVehicleForm } from '../../Vehicles/components/addVehicleForm.jsx';
@@ -46,7 +47,7 @@ export function Profile() {
         </p>
       );
     }
-    if (vehicles === null) return <p className="mt-4">Loading...</p>;
+    if (vehicles === null) return <Loader label="Loading vehicles" className="mt-4" />;
     if (vehicles.length === 0) {
       return <p className="mt-4">No vehicles yet. Add one below.</p>;
     }
@@ -76,7 +77,7 @@ export function Profile() {
           <h2 id="account-title" className="heading">
             Account
           </h2>
-          {user === undefined ? <p className="mt-4">Loading...</p> : null}
+          {user === undefined ? <Loader label="Loading account" className="mt-4" /> : null}
           {user === null ? (
             <p role="alert" className="mt-4 text-warning">
               Could not load your account. Please refresh the page.

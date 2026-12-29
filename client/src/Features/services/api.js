@@ -1,6 +1,7 @@
 import { createElement, useEffect, useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import axios from 'axios';
+import { Loader } from '../../components/Loader.jsx';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
@@ -30,7 +31,7 @@ export function ProtectedRoute() {
 
   if (user === undefined) {
     // Never leave a blank screen while the server (or a sleeping database) is still answering.
-    return createElement('p', { role: 'status', className: 'p-6' }, 'Loading...');
+    return createElement(Loader, { fullScreen: true });
   }
   if (user === null) return createElement(Navigate, { to: '/auth/login', replace: true });
   return createElement(Outlet);

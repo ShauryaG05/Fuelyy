@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Loader } from '../../../components/Loader.jsx';
 import { getRefuelHistory } from '../Services/api.js';
 import { QuickViewCards } from '../../Dashboard/components/quickView.jsx';
 
@@ -44,7 +45,8 @@ export function History() {
         </p>
       );
     }
-    if (records === null) return <p className="mt-8">Loading...</p>;
+    if (records === null)
+      return <Loader label="Loading history" className="mt-8 flex justify-center" />;
     if (records.length === 0) {
       return <p className="mt-8">No fueling records yet.</p>;
     }

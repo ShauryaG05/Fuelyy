@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getMileage, getRefuelHistory } from '../../History/Services/api.js';
 import { getVehicles } from '../../Vehicles/api/api.js';
+import { Loader } from '../../../components/Loader.jsx';
 import { MileageChart } from './mileageChart.jsx';
 
 // Postgres NUMERIC values arrive as strings.
@@ -115,7 +116,7 @@ export function QuickViewCards({ records, hasError = false, showTrend = false })
             <div key={label} className="card">
               <dt className="caption">{label}</dt>
               <dd className="mt-2 text-2xl leading-none font-bold break-words text-ink tabular-nums">
-                {value ?? 'Loading...'}
+                {value ?? <Loader label={`Loading ${label}`} className="py-2.5" />}
               </dd>
               {note ? <dd className="mt-2 text-xs">{note}</dd> : null}
             </div>
