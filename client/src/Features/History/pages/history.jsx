@@ -39,45 +39,45 @@ export function History() {
   function renderRecords() {
     if (hasError) {
       return (
-        <p role="alert" className="mt-6 text-sm text-red-300">
+        <p role="alert" className="mt-8 text-warning">
           Could not load your history. Please refresh the page.
         </p>
       );
     }
-    if (records === null) return <p className="mt-6 text-sm text-slate-400">Loading...</p>;
+    if (records === null) return <p className="mt-8">Loading...</p>;
     if (records.length === 0) {
-      return <p className="mt-6 text-sm text-slate-400">No fueling records yet.</p>;
+      return <p className="mt-8">No fueling records yet.</p>;
     }
 
     return (
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900">
-        <table className="w-full whitespace-nowrap text-sm">
-          <thead className="border-b border-slate-800 text-slate-400">
+      <div className="mt-6 overflow-x-auto border-y border-hairline">
+        <table className="w-full whitespace-nowrap">
+          <thead className="border-b border-hairline">
             <tr>
-              <th scope="col" className="px-4 py-3 text-left font-medium">
+              <th scope="col" className="caption px-3 py-2 text-left">
                 Date
               </th>
-              <th scope="col" className="px-4 py-3 text-left font-medium">
+              <th scope="col" className="caption px-3 py-2 text-left">
                 Vehicle
               </th>
               {COLUMNS.map(({ key, label }) => (
-                <th key={key} scope="col" className="px-4 py-3 text-right font-medium">
+                <th key={key} scope="col" className="caption px-3 py-2 text-right">
                   {label}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800">
+          <tbody className="divide-y divide-hairline">
             {records.map((record) => (
               <tr key={record.id}>
-                <td className="px-4 py-3 text-slate-300">
+                <td className="px-3 py-2.5">
                   {new Date(record.created_at).toLocaleDateString(undefined, {
                     dateStyle: 'medium',
                   })}
                 </td>
-                <td className="px-4 py-3 text-slate-300">{record.vehicle_name ?? '—'}</td>
+                <td className="px-3 py-2.5">{record.vehicle_name ?? '—'}</td>
                 {COLUMNS.map(({ key }) => (
-                  <td key={key} className="px-4 py-3 text-right tabular-nums text-white">
+                  <td key={key} className="px-3 py-2.5 text-right text-ink tabular-nums">
                     {formatNumber(record[key])}
                   </td>
                 ))}
@@ -90,11 +90,11 @@ export function History() {
   }
 
   return (
-    <main className="px-6 py-10">
+    <main className="px-4 py-6 sm:px-6">
       <div className="mx-auto max-w-4xl">
-        <header className="border-b border-slate-800 pb-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-white">Fueling History</h1>
-          <p className="mt-1 text-sm text-slate-400">Every refueling you have logged</p>
+        <header className="border-b border-hairline pb-4">
+          <h1 className="display">Fueling History</h1>
+          <p className="mt-2">Every refueling you have logged</p>
         </header>
 
         {records?.length ? <QuickViewCards records={records} /> : null}
