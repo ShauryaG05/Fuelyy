@@ -2,9 +2,6 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '../server/api.js';
 
-const inputClassName =
-  'mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none';
-
 export function LoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
@@ -21,13 +18,10 @@ export function LoginPage() {
 
     try {
       const result = await authApi.login(email, password);
-      setTimeout(()=>{
-        navigate("/dashboard")
-      },500)
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 500);
       setSuccess(result.message || 'Logged in successfully');
-      
-      
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -36,34 +30,29 @@ export function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-slate-100">
-      <section className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/70 p-8 shadow-xl">
-        <header className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-white">Log in to Fuelyy</h1>
-          <p className="mt-1 text-sm text-slate-400">Enter your account credentials</p>
+    <main className="flex min-h-screen items-center justify-center px-4 py-8">
+      <section className="w-full max-w-sm">
+        <header className="mb-5">
+          <div aria-hidden="true" className="m-stripe mb-4" />
+          <h1 className="display">Log in to Fuelyy</h1>
+          <p className="mt-2">Enter your account credentials</p>
         </header>
 
         {error ? (
-          <div
-            role="alert"
-            className="mb-4 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300"
-          >
+          <div role="alert" className="alert-error">
             {error}
           </div>
         ) : null}
 
         {success ? (
-          <div
-            role="status"
-            className="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300"
-          >
+          <div role="status" className="alert-success">
             {success}
           </div>
         ) : null}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3">
           <div>
-            <label htmlFor="login-email" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="login-email" className="label">
               Email
             </label>
             <input
@@ -74,12 +63,12 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className={inputClassName}
+              className="input"
             />
           </div>
 
           <div>
-            <label htmlFor="login-password" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="login-password" className="label">
               Password
             </label>
             <input
@@ -90,22 +79,18 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className={inputClassName}
+              className="input"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
-          >
+          <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full">
             {isSubmitting ? 'Logging in...' : 'Log in'}
           </button>
         </form>
 
-        <footer className="mt-6 text-center text-sm text-slate-400">
+        <footer className="mt-5 border-t border-hairline pt-4 text-center">
           Don&apos;t have an account?{' '}
-          <Link to="/auth/signup" className="font-medium text-emerald-400 hover:text-emerald-300">
+          <Link to="/auth/signup" className="btn-text ml-1">
             Sign up
           </Link>
         </footer>
