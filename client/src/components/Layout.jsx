@@ -9,7 +9,7 @@ export function Layout() {
   const openAddRecord = () => setIsFormOpen(true);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen">
       <Header onAddRecord={openAddRecord} />
 
       <Outlet context={{ openAddRecord }} />
