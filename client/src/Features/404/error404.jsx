@@ -2,25 +2,17 @@ import { Link } from 'react-router-dom';
 
 export function Error404() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-slate-100">
-      <section className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center shadow-xl">
-        <p className="text-sm font-semibold tracking-widest text-emerald-400">404</p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">Page not found</h1>
-        <p className="mt-2 text-sm text-slate-400">
-          The page you are looking for does not exist or has been moved.
-        </p>
+    <main className="flex min-h-screen items-center justify-center px-4 py-8">
+      <section className="w-full max-w-md text-center">
+        <p className="text-5xl leading-none font-bold text-ink">404</p>
+        <h1 className="display mt-4">Page not found</h1>
+        <p className="mt-2">The page you are looking for does not exist or has been moved.</p>
 
-        <div className="mt-6 flex items-center justify-center gap-3">
-          <Link
-            to="/dashboard"
-            className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
-          >
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <Link to="/dashboard" className="btn btn-primary">
             Go to Dashboard
           </Link>
-          <Link
-            to="/auth/login"
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800"
-          >
+          <Link to="/auth/login" className="btn btn-outline">
             Log in
           </Link>
         </div>
