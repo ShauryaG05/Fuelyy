@@ -35,14 +35,10 @@ export function VehicleSelect({ value, onChange, className }) {
   return (
     <div className="mb-4">
       <div className="flex items-center justify-between">
-        <label htmlFor="fuel-vehicle" className="block text-sm font-medium text-slate-300">
+        <label htmlFor="fuel-vehicle" className="label">
           Vehicle
         </label>
-        <button
-          type="button"
-          onClick={() => setIsAdding((open) => !open)}
-          className="text-sm font-medium text-emerald-400 hover:text-emerald-300"
-        >
+        <button type="button" onClick={() => setIsAdding((open) => !open)} className="btn-text">
           {isAdding ? 'Cancel' : '+ Add vehicle'}
         </button>
       </div>
@@ -66,7 +62,7 @@ export function VehicleSelect({ value, onChange, className }) {
       {isAdding ? <AddVehicleForm onAdded={handleAdded} className={className} /> : null}
 
       {error ? (
-        <p role="alert" className="mt-2 text-sm text-red-300">
+        <p role="alert" className="mt-2 text-warning">
           {error}
         </p>
       ) : null}

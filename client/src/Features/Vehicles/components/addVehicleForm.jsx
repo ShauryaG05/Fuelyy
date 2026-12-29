@@ -52,16 +52,12 @@ export function AddVehicleForm({ onAdded, className }) {
             </option>
           ))}
         </select>
-        <button
-          type="submit"
-          disabled={isSaving}
-          className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium whitespace-nowrap text-slate-200 hover:bg-slate-800 disabled:opacity-60"
-        >
+        <button type="submit" disabled={isSaving} className="btn btn-outline">
           {isSaving ? 'Adding...' : 'Add'}
         </button>
       </div>
       {error ? (
-        <p role="alert" className="mt-2 text-sm text-red-300">
+        <p role="alert" className="mt-2 text-warning">
           {error}
         </p>
       ) : null}
