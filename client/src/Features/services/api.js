@@ -30,11 +30,7 @@ export function ProtectedRoute() {
 
   if (user === undefined) {
     // Never leave a blank screen while the server (or a sleeping database) is still answering.
-    return createElement(
-      'p',
-      { role: 'status', className: 'p-6 text-sm text-slate-500' },
-      'Loading...'
-    );
+    return createElement('p', { role: 'status', className: 'p-6' }, 'Loading...');
   }
   if (user === null) return createElement(Navigate, { to: '/auth/login', replace: true });
   return createElement(Outlet);
