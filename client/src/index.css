@@ -1,1 +1,95 @@
 @import 'tailwindcss';
+
+/* Design tokens. Spacing follows Tailwind's 4px scale, which already covers the 8px ladder. */
+@theme {
+  --font-sans: 'Inter', -apple-system, system-ui, sans-serif;
+
+  --color-canvas: #000000;
+  --color-elevated: #1a1a1a;
+  --color-hairline: #3c3c3c;
+  --color-ink: #ffffff;
+  --color-body: #bbbbbb;
+  --color-m-blue-light: #0066b1;
+  --color-m-blue-dark: #1c69d4;
+  --color-m-red: #e22718;
+  --color-success: #0fa336;
+  --color-warning: #e22718;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-body);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@utility caption {
+  @apply text-[11px] leading-[1.4] font-bold tracking-[1.5px] text-body uppercase;
+}
+
+@utility alert {
+  @apply mb-4 border-l-2 bg-elevated px-3 py-2 text-ink;
+}
+
+@layer components {
+  /* Type */
+  .display {
+    @apply text-2xl leading-tight font-bold tracking-[-0.24px] text-ink uppercase;
+  }
+  .heading {
+    @apply text-base leading-tight font-bold text-ink uppercase;
+  }
+
+  /* Buttons: sharp corners, uppercase, tracked. */
+  .btn {
+    @apply inline-flex h-9 cursor-pointer items-center justify-center rounded-none border border-transparent px-4 text-xs leading-none font-bold tracking-[1.5px] whitespace-nowrap uppercase disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply border-ink bg-canvas text-ink hover:bg-ink hover:text-canvas active:bg-ink active:text-canvas;
+  }
+  .btn-outline {
+    @apply border-hairline text-ink hover:border-ink;
+  }
+  .btn-text {
+    @apply cursor-pointer text-xs font-bold tracking-[1.5px] text-ink uppercase hover:underline hover:underline-offset-4;
+  }
+
+  /* Forms */
+  .label {
+    @apply caption block;
+  }
+  .input {
+    @apply mt-1 h-10 w-full rounded-none border border-hairline bg-elevated px-3 text-sm text-ink placeholder-body focus:border-ink;
+  }
+
+  /* Tricolor stripe: a divider only, never a button or surface fill. */
+  .m-stripe {
+    @apply h-1 w-full;
+    background: linear-gradient(
+      90deg,
+      var(--color-m-blue-light) 0 33.33%,
+      var(--color-m-blue-dark) 0 66.66%,
+      var(--color-m-red) 0
+    );
+  }
+
+  /* Surfaces */
+  .card {
+    @apply rounded-none bg-elevated p-4;
+  }
+  .alert-error {
+    @apply alert border-warning;
+  }
+  .alert-success {
+    @apply alert border-success;
+  }
+}
