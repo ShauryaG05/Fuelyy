@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getMileage, getRefuelHistory } from '../../History/Services/api.js';
 import { getVehicles } from '../../Vehicles/api/api.js';
+import { MileageChart } from './mileageChart.jsx';
 
 // Postgres NUMERIC values arrive as strings.
 const sum = (records, key) => records.reduce((total, record) => total + Number(record[key]), 0);
@@ -26,11 +27,11 @@ export function QuickView() {
     };
   }, []);
 
-  return <QuickViewCards records={records} hasError={hasError} />;
+  return <QuickViewCards records={records} hasError={hasError} showTrend />;
 }
 
 /** The mileage and total cards. `records` is null while loading. */
-export function QuickViewCards({ records, hasError = false }) {
+export function QuickViewCards({ records, hasError = false, showTrend = false }) {
   const [vehicles, setVehicles] = useState(null); // null = still loading
   const [chosenId, setChosenId] = useState('');
   const [mileage, setMileage] = useState(null); // null = still loading
@@ -86,7 +87,7 @@ export function QuickViewCards({ records, hasError = false }) {
   return (
     <section aria-labelledby="quick-view-title" className="mt-6">
       <div className="flex items-center justify-between gap-4">
-        <h2 id="quick-view-title" className="text-lg font-semibold text-white">
+        <h2 id="quick-view-title" className="heading">
           Quick View
         </h2>
         {vehicles?.length ? (
@@ -94,7 +95,7 @@ export function QuickViewCards({ records, hasError = false }) {
             aria-label="Vehicle"
             value={vehicleId}
             onChange={(e) => setChosenId(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-emerald-500 focus:outline-none"
+            className="h-9 rounded-none border border-hairline bg-elevated px-4 text-ink focus:border-ink"
           >
             {vehicles.map(({ id, name }) => (
               <option key={id} value={id}>
@@ -105,20 +106,25 @@ export function QuickViewCards({ records, hasError = false }) {
         ) : null}
       </div>
       {hasError ? (
-        <p role="alert" className="mt-3 text-sm text-red-300">
+        <p role="alert" className="mt-4 text-warning">
           Could not load your figures. Please refresh the page.
         </p>
       ) : (
-        <dl className="mt-3 grid gap-4 sm:grid-cols-3">
+        <dl className="mt-3 grid gap-3 sm:grid-cols-3">
           {cards.map(({ label, value, note }) => (
-            <div key={label} className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-              <dt className="text-sm text-slate-400">{label}</dt>
-              <dd className="mt-2 text-3xl font-semibold text-white">{value ?? 'Loading...'}</dd>
-              {note ? <dd className="mt-2 text-xs text-slate-400">{note}</dd> : null}
+            <div key={label} className="card">
+              <dt className="caption">{label}</dt>
+              <dd className="mt-2 text-2xl leading-none font-bold break-words text-ink tabular-nums">
+                {value ?? 'Loading...'}
+              </dd>
+              {note ? <dd className="mt-2 text-xs">{note}</dd> : null}
             </div>
           ))}
         </dl>
       )}
+      {showTrend && records && !hasError ? (
+        <MileageChart key={vehicleId} records={records} vehicleId={vehicleId} />
+      ) : null}
     </section>
   );
 }
