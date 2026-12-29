@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { mileageTrend } from './mileageTrend.js';
 
 const SHOWN_POINTS = 10;
-const HEIGHT = 200;
-const PAD = { top: 12, right: 16, bottom: 28, left: 44 };
+const HEIGHT = 120;
+const PAD = { top: 8, right: 8, bottom: 22, left: 32 };
 
 const formatValue = (value) => value.toLocaleString(undefined, { maximumFractionDigits: 1 });
 const formatDate = (date) =>
@@ -14,10 +14,16 @@ export function MileageChart({ records, vehicleId }) {
   const points = mileageTrend(records, vehicleId).slice(-SHOWN_POINTS);
 
   return (
-    <section aria-labelledby="mileage-trend-title" className="card mt-3">
-      <h2 id="mileage-trend-title" className="heading">
-        Mileage Trend
-      </h2>
+    <section
+      aria-labelledby="mileage-trend-title"
+      className="card mt-3 max-w-md border border-hairline"
+    >
+      <header className="flex items-baseline justify-between gap-3 border-b border-hairline pb-2">
+        <h2 id="mileage-trend-title" className="heading text-sm">
+          Mileage Trend
+        </h2>
+        <span className="caption">km/L</span>
+      </header>
       {points.length < 2 ? (
         <p className="mt-2">Add at least three records for this vehicle to see your trend.</p>
       ) : (
@@ -76,10 +82,18 @@ function Plot({ points }) {
 
   return (
     <>
-      <p className="mt-1" aria-live="polite">
-        <span className="font-bold text-ink">{formatValue(shown.mileage)} km/L</span> on{' '}
-        {formatDate(shown.date)} · average {formatValue(average)} km/L (dashed)
-      </p>
+      <dl className="mt-3 flex justify-between gap-4" aria-live="polite">
+        <div>
+          <dt className="caption">{formatDate(shown.date)}</dt>
+          <dd className="mt-1 text-xl leading-none font-bold text-ink">
+            {formatValue(shown.mileage)}
+          </dd>
+        </div>
+        <div className="text-right">
+          <dt className="caption">Average (dashed)</dt>
+          <dd className="mt-1 text-xl leading-none font-bold text-ink">{formatValue(average)}</dd>
+        </div>
+      </dl>
 
       <div ref={setElement} className="mt-3">
         {width > 0 ? (
