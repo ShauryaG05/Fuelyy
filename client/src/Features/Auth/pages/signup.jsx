@@ -3,9 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '../server/api.js';
 import { FUEL_TYPES } from '../../Vehicles/api/api.js';
 
-const inputClassName =
-  'mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none';
-
 export function SignupPage() {
   const navigate = useNavigate();
   const [name, setName] = useState('');
@@ -45,36 +42,29 @@ export function SignupPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-slate-100">
-      <section className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/70 p-8 shadow-xl">
-        <header className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
-            Create your Fuelyy account
-          </h1>
-          <p className="mt-1 text-sm text-slate-400">Register your profile and vehicle details</p>
+    <main className="flex min-h-screen items-center justify-center px-4 py-8">
+      <section className="w-full max-w-lg">
+        <header className="mb-5">
+          <div aria-hidden="true" className="m-stripe mb-4" />
+          <h1 className="display">Create your Fuelyy account</h1>
+          <p className="mt-2">Register your profile and vehicle details</p>
         </header>
 
         {error ? (
-          <div
-            role="alert"
-            className="mb-4 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300"
-          >
+          <div role="alert" className="alert-error">
             {error}
           </div>
         ) : null}
 
         {success ? (
-          <div
-            role="status"
-            className="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300"
-          >
+          <div role="status" className="alert-success">
             {success}
           </div>
         ) : null}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="signup-name" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="signup-name" className="label">
               Name
             </label>
             <input
@@ -84,12 +74,12 @@ export function SignupPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Alex Morgan"
-              className={inputClassName}
+              className="input"
             />
           </div>
 
           <div>
-            <label htmlFor="signup-username" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="signup-username" className="label">
               Username
             </label>
             <input
@@ -100,12 +90,12 @@ export function SignupPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="alexmorgan"
-              className={inputClassName}
+              className="input"
             />
           </div>
 
           <div>
-            <label htmlFor="signup-email" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="signup-email" className="label">
               Email
             </label>
             <input
@@ -116,12 +106,12 @@ export function SignupPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className={inputClassName}
+              className="input"
             />
           </div>
 
           <div>
-            <label htmlFor="signup-password" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="signup-password" className="label">
               Password
             </label>
             <input
@@ -132,12 +122,12 @@ export function SignupPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className={inputClassName}
+              className="input"
             />
           </div>
 
           <div>
-            <label htmlFor="signup-vehicle" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="signup-vehicle" className="label">
               Vehicle
             </label>
             <input
@@ -147,12 +137,12 @@ export function SignupPage() {
               value={vehicle}
               onChange={(e) => setVehicle(e.target.value)}
               placeholder="Toyota Corolla"
-              className={inputClassName}
+              className="input"
             />
           </div>
 
           <div>
-            <label htmlFor="signup-fuel-type" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="signup-fuel-type" className="label">
               Fuel Type
             </label>
             <select
@@ -161,7 +151,7 @@ export function SignupPage() {
               required={vehicle.trim() !== ''}
               value={fuelType}
               onChange={(e) => setFuelType(e.target.value)}
-              className={inputClassName}
+              className="input"
             >
               <option value="">Select fuel type</option>
               {FUEL_TYPES.map(({ value, label }) => (
@@ -173,7 +163,7 @@ export function SignupPage() {
           </div>
 
           <div>
-            <label htmlFor="signup-odometer" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="signup-odometer" className="label">
               Odometer Reading
             </label>
             <input
@@ -185,22 +175,22 @@ export function SignupPage() {
               value={odometerReading}
               onChange={(e) => setOdometerReading(e.target.value)}
               placeholder="0"
-              className={inputClassName}
+              className="input"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn btn-primary w-full sm:col-span-2"
           >
             {isSubmitting ? 'Creating account...' : 'Sign up'}
           </button>
         </form>
 
-        <footer className="mt-6 text-center text-sm text-slate-400">
+        <footer className="mt-5 border-t border-hairline pt-4 text-center">
           Already have an account?{' '}
-          <Link to="/auth/login" className="font-medium text-emerald-400 hover:text-emerald-300">
+          <Link to="/auth/login" className="btn-text ml-1">
             Log in
           </Link>
         </footer>
