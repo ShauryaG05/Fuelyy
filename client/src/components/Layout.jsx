@@ -16,10 +16,18 @@ export function Layout() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-dvh">
+      <a
+        href="#main"
+        className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+      >
+        Skip to content
+      </a>
       <Header onAddRecord={openAddRecord} />
 
-      <Outlet key={refreshKey} context={{ openAddRecord }} />
+      <main id="main" tabIndex={-1}>
+        <Outlet key={refreshKey} context={{ openAddRecord }} />
+      </main>
 
       {isFormOpen ? <AddRecord onClose={closeAddRecord} /> : null}
     </div>
