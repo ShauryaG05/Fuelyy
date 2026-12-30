@@ -23,7 +23,19 @@
     font-size: 14px;
     font-weight: 300;
     line-height: 1.5;
+  }
+
+  :root {
     color-scheme: dark;
+  }
+
+  /* Keep scrolling inside an open modal dialog. */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 
   :focus-visible {
