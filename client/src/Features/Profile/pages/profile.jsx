@@ -3,8 +3,10 @@ import { Loader } from '../../../components/Loader.jsx';
 import { getUser } from '../../services/api.js';
 import { fuelLabel, getVehicles } from '../../Vehicles/api/api.js';
 import { AddVehicleForm } from '../../Vehicles/components/addVehicleForm.jsx';
+import { useTitle } from '../../../components/useTitle.js';
 
 export function Profile() {
+  useTitle('Profile');
   const [user, setUser] = useState(undefined); // undefined = still loading
   const [vehicles, setVehicles] = useState(null); // null = still loading
   const [hasError, setHasError] = useState(false);
@@ -66,7 +68,7 @@ export function Profile() {
   }
 
   return (
-    <main className="px-4 py-6 sm:px-6">
+    <div className="px-4 py-6 sm:px-6">
       <div className="mx-auto max-w-4xl">
         <header className="border-b border-hairline pb-4">
           <h1 className="display">Profile</h1>
@@ -107,7 +109,7 @@ export function Profile() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 
