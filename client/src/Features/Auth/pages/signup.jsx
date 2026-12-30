@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { PasswordInput } from '../../../components/PasswordInput.jsx';
 import { authApi } from '../server/api.js';
 import { FUEL_TYPES } from '../../Vehicles/api/api.js';
+import { useTitle } from '../../../components/useTitle.js';
 
 export function SignupPage() {
+  useTitle('Sign up');
   const navigate = useNavigate();
   const [name, setName] = useState('');
   const [username, setUsername] = useState('');
@@ -71,6 +74,7 @@ export function SignupPage() {
               id="signup-name"
               name="name"
               type="text"
+              autoComplete="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Alex Morgan"
@@ -86,6 +90,9 @@ export function SignupPage() {
               id="signup-username"
               name="username"
               type="text"
+              autoComplete="nickname"
+              autoCapitalize="none"
+              spellCheck={false}
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
@@ -102,6 +109,7 @@ export function SignupPage() {
               id="signup-email"
               name="email"
               type="email"
+              autoComplete="username"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -110,21 +118,15 @@ export function SignupPage() {
             />
           </div>
 
-          <div>
-            <label htmlFor="signup-password" className="label">
-              Password
-            </label>
-            <input
-              id="signup-password"
-              name="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="input"
-            />
-          </div>
+          <PasswordInput
+            id="signup-password"
+            label="Password"
+            name="password"
+            autoComplete="new-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
           <div>
             <label htmlFor="signup-vehicle" className="label">
