@@ -35,7 +35,7 @@ export function QuickView() {
 export function QuickViewCards({ records, hasError = false, showTrend = false }) {
   const [vehicles, setVehicles] = useState(null); // null = still loading
   const [chosenId, setChosenId] = useState('');
-  const [mileage, setMileage] = useState(null); // null = still loading
+  const [fetched, setFetched] = useState(null); // last mileage answer, tagged with its vehicle
 
   // Until the user picks one, show the vehicle that was refueled last.
   const vehicleId = chosenId || records?.[0]?.vehicle_id || vehicles?.[0]?.id || '';
@@ -58,18 +58,20 @@ export function QuickViewCards({ records, hasError = false, showTrend = false })
   useEffect(() => {
     if (!vehicleId) return;
     let ignore = false;
-    setMileage(null);
     getMileage(vehicleId)
       .then((result) => {
-        if (!ignore) setMileage(result);
+        if (!ignore) setFetched({ ...result, vehicleId });
       })
       .catch(() => {
-        if (!ignore) setMileage({ mileage: null, message: 'Could not load mileage' });
+        if (!ignore) setFetched({ vehicleId, mileage: null, message: 'Could not load mileage' });
       });
     return () => {
       ignore = true;
     };
   }, [vehicleId]);
+
+  // An answer for another vehicle means this one is still loading.
+  const mileage = fetched?.vehicleId === vehicleId ? fetched : null;
 
   // Without a vehicle there is no mileage to ask for.
   const result =
