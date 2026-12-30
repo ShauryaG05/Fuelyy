@@ -1,11 +1,13 @@
 import { useOutletContext } from 'react-router-dom';
 import { QuickView } from '../components/quickView.jsx';
+import { useTitle } from '../../../components/useTitle.js';
 
 export function Home() {
+  useTitle('Dashboard');
   const { openAddRecord } = useOutletContext();
 
   return (
-    <main className="px-4 py-6 sm:px-6">
+    <div className="px-4 py-6 sm:px-6">
       <div className="mx-auto max-w-4xl">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
           <div>
@@ -20,7 +22,7 @@ export function Home() {
 
         <QuickView />
       </div>
-    </main>
+    </div>
   );
 }
 
