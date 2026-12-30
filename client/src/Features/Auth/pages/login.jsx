@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { PasswordInput } from '../../../components/PasswordInput.jsx';
 import { authApi } from '../server/api.js';
+import { useTitle } from '../../../components/useTitle.js';
 
 export function LoginPage() {
+  useTitle('Log in');
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -59,6 +62,7 @@ export function LoginPage() {
               id="login-email"
               name="email"
               type="email"
+              autoComplete="username"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -67,21 +71,15 @@ export function LoginPage() {
             />
           </div>
 
-          <div>
-            <label htmlFor="login-password" className="label">
-              Password
-            </label>
-            <input
-              id="login-password"
-              name="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="input"
-            />
-          </div>
+          <PasswordInput
+            id="login-password"
+            label="Password"
+            name="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
           <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full">
             {isSubmitting ? 'Logging in...' : 'Log in'}
