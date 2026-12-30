@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useTitle } from '../../components/useTitle.js';
 
 export function Error404() {
+  useTitle('Page not found');
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-8">
       <section className="w-full max-w-md text-center">
